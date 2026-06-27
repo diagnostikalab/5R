@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Система 5R: как разобраться с симптомами ЖКТ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#063e3a;
+    --teal-700:#0a5a54;
+    --teal:#046f69;
+    --teal-200:#dceeec;
+    --teal-100:#f0f8f7;
+    --orange:#e8732c;
+    --orange-700:#c25a1c;
+    --orange-100:#fdecdf;
+    --orange-50:#fff6ef;
+    --ink:#1b2625;
+    --ink-soft:#46544f;
+    --paper:#fffdfa;
+    --line:#dce4e2;
+    --gray-chip:#eef1f0;
+    --gray-chip-text:#8b9591;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Onest', system-ui, -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.65;
+    font-weight:400;
+    font-size:15.5px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-weight:800;
+    color:var(--teal-900);
+    margin:0;
+    line-height:1.18;
+  }
+  p{margin:0 0 14px 0;}
+  p:last-child{margin-bottom:0;}
+  ul{margin:0 0 14px 0;padding-left:20px;}
+  ul:last-child{margin-bottom:0;}
+  li{margin-bottom:7px;padding-left:2px;}
+  a{color:var(--teal);text-decoration:none;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- divider ---------- */
+  .divider{
+    height:3px;border-radius:3px;
+    background:linear-gradient(90deg, var(--orange), var(--teal));
+    width:64px;margin:0 0 22px;
+  }
+  .divider.center{margin:0 auto 22px;}
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+  }
+  .topbar .row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .topbar img.logo{height:34px;display:block;}
+  .icon-links{display:flex;gap:10px;}
+  .icon-btn{
+    width:36px;height:36px;border-radius:11px;
+    border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--teal);
+    transition:background .15s, border-color .15s;
+  }
+  .icon-btn:hover{background:var(--teal-100);border-color:var(--teal-200);}
+
+  /* ---------- top ribbon ---------- */
+  .top-ribbon{
+    background:var(--teal-900);
+    color:#eef6f5;
+    font-size:13.5px;
+    padding:10px 0;
+    text-align:center;
+  }
+  .top-ribbon b{color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--orange-700);
+    background:var(--orange-100);
+    padding:6px 12px;
+    border-radius:100px;
+    margin-bottom:18px;
+  }
+  .hero h1{font-size:36px;margin-bottom:16px;}
+  .hero .lede{font-size:16.5px;color:var(--ink-soft);max-width:600px;margin-bottom:0;}
+
+  .disclaimer{
+    background:var(--orange-50);
+    border:1px solid var(--orange-100);
+    border-left:4px solid var(--orange);
+    border-radius:14px;
+    padding:18px 20px;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    margin-top:26px;
+  }
+  .disclaimer b{color:var(--orange-700);}
+
+  /* ---------- section generic ---------- */
+  section{padding:48px 0;}
+  .section-title{font-size:25px;margin-bottom:6px;}
+  .section-title .em{margin-right:8px;}
+  .section-sub{color:var(--ink-soft);font-size:15px;margin:14px 0 0;max-width:620px;}
+
+  /* ---------- 5 steps grid ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    margin-top:26px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:16px;
+    padding:18px 20px;
+    background:var(--teal-100);
+    border-radius:16px;
+    align-items:start;
+  }
+  .step .emoji-badge{
+    width:48px;height:48px;
+    border-radius:14px;
+    background:#fff;
+    border:1.5px solid var(--teal-200);
+    display:flex;align-items:center;justify-content:center;
+    font-size:22px;
+  }
+  .step h4{font-size:16px;margin-bottom:4px;}
+  .step p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+
+  .order-note{
+    margin-top:22px;
+    background:var(--teal-900);
+    color:#eaf4f2;
+    border-radius:16px;
+    padding:22px 24px;
+    font-size:14.5px;
+  }
+  .order-note b{color:#fff;}
+
+  /* ---------- red flags ---------- */
+  .flags-box{
+    background:#fff;
+    border:2px solid var(--orange);
+    border-radius:18px;
+    padding:26px;
+  }
+  .flags-box h3{font-size:18px;color:var(--orange-700);margin-bottom:6px;}
+  .flags-box .lead{font-size:14.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .flags-box ul{columns:2;column-gap:28px;font-size:14.5px;margin-bottom:0;}
+  .flags-box li{margin-bottom:9px;}
+  @media (max-width:640px){.flags-box ul{columns:1;}}
+
+  /* ---------- nav chips ---------- */
+  .scenario-nav{
+    display:flex;flex-wrap:wrap;gap:10px;
+    margin-top:22px;
+  }
+  .scenario-nav a{
+    font-size:13.5px;font-weight:600;
+    background:var(--gray-chip);color:var(--ink);
+    padding:9px 14px;border-radius:100px;
+    border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .scenario-nav a:hover{background:var(--teal-200);}
+
+  /* ---------- scenario card ---------- */
+  .scenario{
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:24px;
+    padding:34px;
+    margin-bottom:26px;
+  }
+  .scenario .tag{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--teal);background:var(--teal-100);
+    padding:6px 12px;border-radius:100px;
+    margin-bottom:16px;
+  }
+  .scenario.extra .tag{color:var(--orange-700);background:var(--orange-100);}
+  .scenario h3{font-size:22px;margin-bottom:6px;}
+  .scenario .sub{color:var(--ink-soft);font-size:14.5px;margin-bottom:6px;}
+
+  .block-label{
+    display:flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+    color:var(--teal-900);
+    margin:26px 0 12px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+  }
+  .scenario-body > .block-label:first-of-type{margin-top:22px;}
+
+  .scenario p, .scenario li{font-size:14.5px;}
+
+  .symptom-list{
+    background:var(--teal-100);
+    border-radius:14px;
+    padding:16px 18px 16px 36px;
+    margin:0 0 14px;
+  }
+  .symptom-list li{margin-bottom:8px;color:var(--teal-900);}
+  .symptom-list li::marker{color:var(--teal);}
+  .symptom-list li:last-child{margin-bottom:0;}
+
+  .note, .caution, .lab-box{
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:14px;
+    margin:14px 0;
+  }
+  .note{
+    background:var(--teal-100);
+    color:var(--teal-900);
+  }
+  .caution{
+    background:var(--orange-50);
+    color:#5c3a1f;
+    border:1.5px solid var(--orange-100);
+    border-left:4px solid var(--orange);
+  }
+  .caution b{color:var(--orange-700);}
+
+  .lab-box{
+    background:var(--paper);
+    border:1.5px dashed var(--teal);
+  }
+  .lab-box .lab-head{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;
+    color:var(--teal);margin-bottom:10px;
+  }
+  .lab-box ul{margin-bottom:0;font-size:14.5px;}
+  .lab-box .lab-foot{
+    font-size:13px;color:var(--ink-soft);margin-top:10px;margin-bottom:0;
+  }
+
+  /* ---------- R path stepper ---------- */
+  .rpath-wrap{margin-top:6px;}
+  .rpath{
+    position:relative;
+    display:flex;
+    gap:4px;
+    padding:10px 2px 0;
+  }
+  .rpath::before{
+    content:'';
+    position:absolute;
+    top:34px;left:30px;right:30px;
+    height:2px;
+    background:var(--line);
+    z-index:0;
+  }
+  .rstep{
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;align-items:center;
+    flex:1;text-align:center;gap:8px;
+  }
+  .rstep .circle{
+    width:46px;height:46px;border-radius:50%;
+    background:#fff;border:2px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:16px;color:var(--gray-chip-text);
+  }
+  .rstep.main .circle{
+    background:var(--teal);border-color:var(--teal);color:#fff;
+    box-shadow:0 0 0 5px var(--teal-100);
+  }
+  .rstep .name{font-size:12.5px;font-weight:700;color:var(--ink);}
+  .rstep.main .name{color:var(--teal-900);}
+  .rstep .badge{
+    font-size:10px;font-weight:700;color:var(--orange-700);background:var(--orange-100);
+    padding:2px 8px;border-radius:100px;white-space:nowrap;
+  }
+  .rpath-caption{font-size:13px;color:var(--ink-soft);margin-top:14px;margin-bottom:18px;}
+
+  .steplist p{
+    padding:12px 16px;
+    background:var(--teal-100);
+    border-radius:12px;
+    margin-bottom:10px;
+  }
+  .steplist p:last-child{margin-bottom:0;}
+  .steplist b{color:var(--teal-900);}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--teal-900);
+    color:#cfe6e3;
+    padding:44px 0 32px;
+  }
+  footer .row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap;}
+  footer img.logo{height:30px;filter:brightness(0) invert(1);opacity:.92;}
+  footer h4{color:#fff;font-size:17px;margin-bottom:10px;}
+  footer p{color:#bcd9d5;font-size:13.5px;}
+  footer .icon-btn{border-color:#155f59;color:#dff3f0;}
+  footer .icon-btn:hover{background:#0a4f49;}
+  footer .copy{font-size:12.5px;color:#7fa9a4;margin-top:22px;padding-top:18px;border-top:1px solid #0d534d;}
+
+  .top-anchor{padding-top:36px;margin-top:-36px;}
+</style>
+</head>
+<body>
+
+<div class="top-ribbon wrap">
+  ⚠️ Информационный материал. Не заменяет консультацию врача и не является назначением лечения.
+</div>
+
+<div class="topbar">
+  <div class="wrap row">
+    <img class="logo" src="data:image/png;base64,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" alt="Лаборатория «Диагностика»">
+    <div class="icon-links">
+      <a class="icon-btn" href="https://diaglab.by" target="_blank" rel="noopener" aria-label="Сайт diaglab.by" title="diaglab.by">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <path d="M12 3c2.6 2.5 4.1 6 4.1 9s-1.5 6.5-4.1 9c-2.6-2.5-4.1-6-4.1-9s1.5-6.5 4.1-9z"></path>
+        </svg>
+      </a>
+      <a class="icon-btn" href="https://instagram.com/diaglab.by" target="_blank" rel="noopener" aria-label="Instagram diaglab.by" title="instagram.com/diaglab.by">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">🩺 Гид по работе с ЖКТ</span>
+    <h1>Система 5R: как разобраться, что стоит за симптомами ЖКТ</h1>
+    <p class="lede">Вздутие, изжога, нестабильный стул, тяжесть после еды редко имеют одну простую причину. Чаще это несколько процессов сразу. 5R — это способ разложить проблему по полочкам и понять, с чего начинать именно в вашем случае.</p>
+
+    <div class="disclaimer">
+      <b>Важно перед началом.</b> Этот материал написан, чтобы помочь сориентироваться в симптомах и анализах. Он не ставит диагноз и не отменяет визит к гастроэнтерологу. Если симптомы держатся дольше нескольких недель, усиливаются или сочетаются с тревожными признаками (раздел ниже), нужно идти к врачу, а не подбирать схему самостоятельно.
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="divider"></div>
+    <h2 class="section-title"><span class="em">🧭</span>Что вообще такое 5R</h2>
+    <p class="section-sub">5R — модель из функциональной и интегративной медицины. Она не входит в стандартные клинические протоколы, но удобна как карта: помогает увидеть, на каком этапе застряло восстановление, и не лечить один симптом бесконечно по кругу.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="emoji-badge">🧹</div>
+        <div>
+          <h4>Remove. Убрать то, что мешает</h4>
+          <p>Продукты, которые усиливают симптом, инфекция (например, хеликобактер), избыточный рост бактерий или грибов, лекарства и привычки, которые перегружают систему.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="emoji-badge">🔄</div>
+        <div>
+          <h4>Replace. Вернуть то, чего не хватает</h4>
+          <p>Ферменты, желчные кислоты, соляная кислота. Подбирается только при подтверждённой нехватке, а не «на всякий случай».</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="emoji-badge">🌱</div>
+        <div>
+          <h4>Reinoculate. Заселить полезную флору</h4>
+          <p>Пищевые волокна, пребиотики, при необходимости пробиотики. Время и состав подбираются индивидуально, иногда этот этап стоит отложить.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="emoji-badge">🩹</div>
+        <div>
+          <h4>Repair. Дать слизистой восстановиться</h4>
+          <p>Самый медленный этап, обычно занимает месяцы. Сюда входят питательные вещества для регенерации и устранение того, что повреждает слизистую.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="emoji-badge">⚖️</div>
+        <div>
+          <h4>Rebalance. Настроить образ жизни</h4>
+          <p>Сон, движение, работа со стрессом. Не «бонус для настроения»: пищеварение физиологически запускается через парасимпатическую нервную систему, и без этого этапа остальные четыре работают слабее.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-note">
+      💬 <b>Почему именно такой порядок букв.</b> Remove, Replace, Reinoculate, Repair, Rebalance — это просто порядок, в котором авторы подхода когда-то описали и назвали этапы, а не обязательная последовательность лечения. На практике порядок и набор этапов всегда складывается из конкретной картины симптомов. Если человек истощён и в хроническом стрессе, начинают с Rebalance, иначе любая диета или чистка станет ещё одним стрессом. Если есть запор, сначала решают его, а потом убирают избыточный бактериальный рост, иначе погибшие бактерии и их токсины задержатся в кишечнике. Для каждого сценария ниже показан реальный, а не алфавитный порядок.
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--teal-100);">
+  <div class="wrap">
+    <div class="flags-box">
+      <h3>🚩 Когда не стоит начинать с 5R, а нужно сразу к врачу</h3>
+      <p class="lead">Функциональный подход имеет смысл только после того, как исключены состояния, которые требуют другого темпа реакции. Повод обратиться к врачу в ближайшие дни:</p>
+      <ul>
+        <li>Необъяснимая потеря веса</li>
+        <li>Кровь в стуле, чёрный дегтеобразный стул</li>
+        <li>Рвота с кровью или похожим на кофейную гущу содержимым</li>
+        <li>Постоянная боль, которая будит ночью</li>
+        <li>Затруднённое глотание</li>
+        <li>Лихорадка вместе с болью в животе</li>
+        <li>Анемия по анализам без понятной причины</li>
+        <li>Симптомы впервые появились после 45 лет</li>
+        <li>Рак желудка или кишечника у близких родственников</li>
+        <li>Желтуха, постоянный зуд кожи без высыпаний</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="divider"></div>
+    <h2 class="section-title"><span class="em">🔍</span>Шесть частых сценариев</h2>
+    <p class="section-sub">Симптомы ЖКТ почти никогда укладываются в один сценарий идеально. Один и тот же человек может узнать себя сразу в нескольких пунктах, и это нормально: состояния часто идут друг за другом или усиливают друг друга. Сценарии ниже помогают сориентироваться, а точную картину собирает врач вместе с анализами.</p>
+    <nav class="scenario-nav">
+      <a href="#s1">🍖 Сниженная кислотность</a>
+      <a href="#s2">💧 Застой желчи</a>
+      <a href="#s3">⚙️ Поджелудочная</a>
+      <a href="#s4">🎈 СИБР</a>
+      <a href="#s5">🍩 Грибковый дисбаланс</a>
+      <a href="#s6">🛡️ Проницаемость кишечника</a>
+      <a href="#s7">🧠 Стресс</a>
+    </nav>
+  </div>
+</section>
+
+<!-- SCENARIO 1 -->
+<section style="padding-top:8px;">
+  <div class="wrap">
+    <div id="s1" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">🍖 Сценарий 1</span>
+      <h3>Сниженная кислотность желудка</h3>
+      <p class="sub">Желудочный сок недостаточно кислый, чтобы хорошо запускать переваривание белка.</p>
+
+      <div class="scenario-body">
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Тяжесть и ощущение кома в желудке после еды, особенно белковой: мясо, рыба, яйца</li>
+          <li>Отрыжка воздухом вскоре после еды</li>
+          <li>Чувство, что еда подолгу «стоит» и плохо переваривается</li>
+          <li>Быстрое насыщение от небольшой порции</li>
+          <li>Изжога, хотя кажется, что кислоты должно быть мало</li>
+          <li>Тошнота от витаминов или добавок натощак</li>
+          <li>Постепенно пропадает тяга к белковой еде</li>
+          <li>Выпадение волос, ломкость ногтей</li>
+          <li>Упорные дефициты железа и витамина B12, которые плохо поднимаются</li>
+          <li>Усталость, слабость, сниженная выносливость</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>Ухудшение идёт именно от белковой пищи, а не от жирной, как при проблемах с желчью. Тяжесть чувствуется по центру, под грудиной, а не справа под ребром. Вздутие, если есть, нарастает медленно, а не за считаные часы, как при СИБР.</p>
+
+        <div class="caution">⚠️ <b>На что обратить внимание.</b> «Низкая кислотность» сама по себе редко бывает изолированной проблемой. Обычно за ней стоит конкретная причина: хронический гастрит, инфекция хеликобактер, длительный приём препаратов, снижающих кислотность, или аутоиммунное поражение слизистой желудка, которое также мешает усвоению витамина B12. Поэтому работа начинается с поиска причины, а не с попытки «поднять кислотность» добавками наугад. Самостоятельный приём бетаина с пепсином или уксуса до постановки диагноза может быть небезопасен, если на самом деле есть активный гастрит или язва.</div>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>Антитела к Helicobacter pylori IgG и IgA (кровь) или антигенный тест на хеликобактер в кале</li>
+            <li>Общий анализ крови с лейкоцитарной формулой (анемия как косвенный признак)</li>
+            <li>Ферритин, витамин B12, фолиевая кислота</li>
+          </ul>
+          <p class="lab-foot">При подозрении на атрофию слизистой или язву врач может направить на гастроскопию с биопсией. Это даёт прямую картину состояния желудка, в отличие от анализов крови.</p>
+        </div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Replace</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Remove</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Repair</div></div>
+            <div class="rstep"><div class="circle">4</div><div class="name">Rebalance</div></div>
+          </div>
+          <p class="rpath-caption">Reinoculate здесь обычно не основной этап, поэтому в схему не включён.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Replace, главный этап.</b> Врач может подобрать поддержку пищеварения: ферменты или средства, восполняющие соляную кислоту. Это решение принимается только после того, как подтверждена причина и исключены противопоказания, а не самостоятельный подбор добавок «на всякий случай».</p>
+          <p><b>Remove.</b> Убираем то, что повреждает слизистую желудка: подтверждённую инфекцию хеликобактер, избыток алкоголя, обезболивающие без необходимости.</p>
+          <p><b>Repair.</b> Восстановление слизистой желудка идёт медленно, обычно месяцами. Сюда входит и устранение причины повреждения, и нутриенты, нужные для регенерации.</p>
+          <p><b>Rebalance.</b> Спокойная, неторопливая еда без спешки и стресса работает не как совет «для настроения»: выработку соляной кислоты запускает парасимпатическая нервная система, и стресс во время еды напрямую тормозит этот процесс.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 2 -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s2" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">💧 Сценарий 2</span>
+      <h3>Застой желчи</h3>
+      <p class="sub">Желчь хуже поступает в кишечник, и жиры из еды плохо расщепляются.</p>
+
+      <div class="scenario-body">
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Тяжесть и тупая боль справа под ребром после жирной еды</li>
+          <li>Тошнота от жирного и масляного</li>
+          <li>Светлый, глинистый стул, который плохо смывается и блестит из-за жира</li>
+          <li>Горечь во рту по утрам</li>
+          <li>Кожный зуд без сыпи</li>
+          <li>Запор или его чередование с диареей</li>
+          <li>Сухая кожа, ломкие волосы</li>
+          <li>Дефицит витамина D, который не растёт даже на добавках</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>Реакция идёт на жирное, а не на белок. Боль ощущается справа под ребром, а не по центру под грудиной. Часто в истории есть удалённый желчный пузырь, резкое ограничение жиров в питании, малоподвижный образ жизни или большие перерывы между приёмами еды.</p>
+
+        <div class="note">💡 Желчные кислоты работают как естественный эмульгатор: они разбивают крупные капли жира на мелкие, чтобы ферменты поджелудочной могли их расщепить, и одновременно сдерживают избыточный рост микробов в кишечнике. Если оттока желчи не хватает, страдает усвоение жирорастворимых витаминов A, D, E, K, а кишечник становится более уязвим к избыточному росту бактерий и грибов.</div>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>Печёночные показатели: АЛТ, АСТ, общий и прямой билирубин, щелочная фосфатаза</li>
+            <li>Витамин D (включая раздельное определение D2 и D3 методом ВЭЖХ-МС/МС)</li>
+          </ul>
+          <p class="lab-foot">УЗИ брюшной полости (печень, желчный пузырь, протоки) обычно первый шаг, который назначает врач, чтобы увидеть камни, перегибы или застой напрямую.</p>
+        </div>
+
+        <div class="caution">⚠️ <b>Если есть камни в желчном пузыре.</b> Желчегонные травы и препараты подбираются строго после консультации врача. При камнях стимуляция оттока желчи без контроля может спровоцировать приступ.</div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Replace</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Rebalance</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Remove</div></div>
+            <div class="rstep"><div class="circle">4</div><div class="name">Repair</div></div>
+          </div>
+          <p class="rpath-caption">Replace часто выходит на первый план, но безопасность важнее скорости: подбор обсуждается с врачом.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Replace, главный этап.</b> Поддержка оттока желчи и работы ферментов поджелудочной. Подбор всегда обсуждается с врачом, особенно если есть камни в желчном пузыре.</p>
+          <p><b>Rebalance.</b> Регулярные приёмы еды без долгих голодных промежутков и работа с диафрагмальным дыханием помогают физиологически поддерживать движение желчи.</p>
+          <p><b>Remove.</b> Убираем трансжиры и избыток жареного на масле, которые перегружают и без того ослабленный отток желчи.</p>
+          <p><b>Repair.</b> Если застой был длительным, слизистая кишечника тоже могла пострадать, восстановление идёт параллельно.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 3 -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s3" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">⚙️ Сценарий 3</span>
+      <h3>Недостаточность поджелудочной железы</h3>
+      <p class="sub">Поджелудочная вырабатывает мало ферментов, и еда усваивается не полностью.</p>
+
+      <div class="scenario-body">
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Частый, жидкий или кашицеобразный стул с резким запахом, плохо смывается из-за жира</li>
+          <li>Вздутие почти сразу после еды</li>
+          <li>Похудение, даже если аппетит не снижен</li>
+          <li>Усталость</li>
+          <li>Дефициты витаминов A, D, E, K, которые плохо поднимаются на добавках</li>
+          <li>Часто на фоне хронического панкреатита, после острого панкреатита в прошлом или при длительном злоупотреблении алкоголем</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>В отличие от застоя желчи, тут на первый план выходит именно объём и частота жидкого жирного стула, а не боль в правом подреберье. В отличие от СИБР, симптом более стабильный день за днём и сильно связан с количеством съеденного жира, а не с конкретными продуктами вроде капусты или бобовых.</p>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>Панкреатическая эластаза 1 в кале. Это основной неинвазивный показатель работы поджелудочной железы</li>
+            <li>Амилаза в крови (отражает скорее острое воспаление, чем хроническую недостаточность, но входит в общую картину)</li>
+            <li>Витамин D, ферритин, B12, фолиевая кислота — для оценки сопутствующих дефицитов</li>
+          </ul>
+          <p class="lab-foot">УЗИ или МРТ поджелудочной железы по назначению врача помогает увидеть структурные изменения.</p>
+        </div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Replace</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Rebalance</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Remove</div></div>
+            <div class="rstep"><div class="circle">4</div><div class="name">Repair</div></div>
+          </div>
+          <p class="rpath-caption">Replace, то есть заместительная ферментная терапия, в этом сценарии назначает врач и подбирает дозу индивидуально.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Replace, главный этап.</b> Заместительная ферментная терапия. Препарат и дозу подбирает врач индивидуально, ориентируясь на симптомы и анализы.</p>
+          <p><b>Rebalance.</b> Регулярное питание без переедания большими порциями снижает нагрузку на поджелудочную при каждом приёме еды.</p>
+          <p><b>Remove.</b> Алкоголь и курение, это доказанные факторы, ухудшающие работу поджелудочной железы.</p>
+          <p><b>Repair.</b> Восстановление идёт параллельно с лечением основного заболевания поджелудочной у гастроэнтеролога.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 4 -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s4" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">🎈 Сценарий 4</span>
+      <h3>СИБР</h3>
+      <p class="sub">Синдром избыточного бактериального роста: в тонкой кишке бактерий больше, чем должно быть.</p>
+
+      <div class="scenario-body">
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Живот плоский утром и заметно вздутый к вечеру</li>
+          <li>Вздутие появляется через два-четыре часа после еды</li>
+          <li>Усиление от клетчатки, бобовых, чеснока, капусты, яблок</li>
+          <li>Ухудшение от пробиотиков и ферментированных продуктов, хотя по логике должно быть наоборот</li>
+          <li>Нестабильный стул</li>
+          <li>Частые газы с запахом, урчание</li>
+          <li>Новые непереносимости продуктов</li>
+          <li>Упорная усталость</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>Реакция отложенная, через пару часов после еды, а не мгновенная. Главные провокаторы — клетчатка и бобовые, а не сахар, как при грибковом дисбалансе. На практике картина часто смешивается с другими сценариями, и это нормально: СИБР нередко возникает как следствие нарушений выше по ЖКТ, а не как самостоятельная первопричина.</p>
+
+        <div class="note">💡 Порочный круг прост: недопереваренная еда из-за слабого желудка или поджелудочной попадает в кишечник, становится пищей для бактерий, бактерии бродят, образуются газы, слизистая раздражается, переваривание становится ещё хуже, и круг повторяется.</div>
+
+        <div class="caution">⚠️ <b>Правило очерёдности.</b> Если есть запор, его решают первым. Без ежедневного стула нельзя убирать избыточные бактерии: то, что погибнет, останется внутри и усилит интоксикацию.</div>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>Копрограмма и исследование микробиоценоза кишечника (дисбактериоз) — косвенно показывают нарушение переваривания и состав флоры</li>
+            <li>Кальпротектин фекальный — помогает отличить функциональную картину от воспалительного заболевания кишечника</li>
+            <li>Ферритин, B12, витамин D — частый спутник СИБР дефицит</li>
+          </ul>
+          <p class="lab-foot">Золотым стандартом для самого СИБР считается водородно-метановый дыхательный тест. Лаборатория «Диагностика» этот тест не делает, его стоит уточнять в специализированных гастроэнтерологических центрах по направлению врача.</p>
+        </div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Remove</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Replace</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Rebalance</div></div>
+            <div class="rstep"><div class="circle">4</div><div class="name">Reinoculate</div></div>
+          </div>
+          <p class="rpath-caption">Reinoculate идёт последним: пробиотики до устранения избыточного роста часто только усиливают вздутие.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Remove, главный этап.</b> Снижаем избыточный бактериальный рост, но только после того, как стул стал ежедневным и регулярным. Иначе погибшие бактерии и их токсины задержатся в кишечнике.</p>
+          <p><b>Replace.</b> Проверяем работу желудка и поджелудочной выше по тракту: СИБР часто возникает как следствие их слабой работы, а не как самостоятельная причина.</p>
+          <p><b>Rebalance.</b> Движение, дыхание и снижение стресса напрямую влияют на моторику кишечника, которая определяет, застаивается ли в нём содержимое.</p>
+          <p><b>Reinoculate, в конце.</b> Заселение полезной флорой имеет смысл только после того, как избыточный рост уже снижен. Если начать раньше, вздутие обычно усиливается.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 5 -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s5" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">🍩 Сценарий 5</span>
+      <h3>Грибковый дисбаланс в кишечнике</h3>
+      <p class="sub">Избыточный рост дрожжевых грибов, чаще всего рода Candida.</p>
+
+      <div class="scenario-body">
+        <div class="caution">⚠️ <b>Честно про доказательность.</b> Молочница, грибковые поражения кожи и ногтей, рост грибов после курса антибиотиков — это признанные, хорошо изученные состояния. А вот идея «системного кандидоза кишечника» как причины хронической усталости, тумана в голове и тяги к сладкому в традиционной гастроэнтерологии остаётся спорной: доказательная база слабее, чем у остальных сценариев этого гайда. Стоит держать это в уме и не списывать на грибок то, что может быть инсулинорезистентностью, железодефицитом или СИБР.</div>
+
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Сильная тяга к сладкому и мучному, которая усиливается, а не проходит после сладкого</li>
+          <li>Белый или желтоватый налёт на языке</li>
+          <li>Рецидивирующая молочница</li>
+          <li>Вздутие после сахара и простых углеводов</li>
+          <li>Перхоть, зуд кожи головы</li>
+          <li>Заеды в уголках рта</li>
+          <li>Ухудшение состояния после курсов антибиотиков</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>Провокатор здесь сахар и простые углеводы, а не клетчатка, как при СИБР. Сочетание налёта на языке, молочницы, перхоти и тяги к сладкому одновременно более характерно для грибкового дисбаланса, чем каждый признак по отдельности.</p>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>Исследование микробиоценоза кишечника (дисбактериоз) — даёт качественную оценку роста грибковой флоры в кале</li>
+            <li>Глюкоза в крови натощак — базовый скрининг, который помогает исключить нарушения углеводного обмена как причину тяги к сладкому</li>
+          </ul>
+          <p class="lab-foot">Отдельного стандартизированного анализа на «системный кандидоз кишечника» в классической лабораторной диагностике не существует, поэтому диагноз складывается из клинической картины целиком, а не из одного теста.</p>
+        </div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Remove</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Replace</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Reinoculate</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Rebalance</div></div>
+          </div>
+          <p class="rpath-caption">Reinoculate можно вести параллельно с Remove: полезные бактерии конкурируют с грибами за место и ресурсы.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Remove, главный этап.</b> Ограничиваем сахар и простые углеводы, которые служат питательной средой для грибка.</p>
+          <p><b>Replace.</b> Поддержка желчи: она работает как естественный сдерживающий фактор для грибковой флоры.</p>
+          <p><b>Reinoculate.</b> Можно вести параллельно с Remove: полезные бактерии конкурируют с грибами за место и ресурсы в кишечнике.</p>
+          <p><b>Rebalance.</b> Сон и снижение стресса важны, потому что от состояния иммунитета зависит, насколько грибок будет возвращаться после лечения.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 6 -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s6" class="top-anchor"></div>
+    <div class="scenario">
+      <span class="tag">🛡️ Сценарий 6</span>
+      <h3>Повышенная кишечная проницаемость</h3>
+      <p class="sub">Часто называют «дырявым кишечником»: слизистая хуже держит барьер между кишечником и кровотоком.</p>
+
+      <div class="scenario-body">
+        <div class="caution">⚠️ <b>Честно про доказательность.</b> Повышенная кишечная проницаемость существует как объект научных исследований, это подтверждённый физиологический феномен. Но «синдром дырявого кишечника» как самостоятельный клинический диагноз, объясняющий сразу мигрени, боли в суставах и аутоиммунные болезни, в доказательной медицине не признан. Анализы вроде зонулина в крови или лактулозо-маннитолового теста существуют, но плохо стандартизированы и не используются как основание для диагноза в обычной клинической практике. Если есть подозрение на конкретное аутоиммунное заболевание, его ищут прицельно, а не через общий тест на «проницаемость».</div>
+
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Множественные пищевые непереносимости, которые появились внезапно</li>
+          <li>Реакции на продукты, которые раньше переносились спокойно</li>
+          <li>Кожные проявления: акне, дерматит, крапивница</li>
+          <li>Боли в суставах при нормальных анализах</li>
+          <li>Слизь в стуле</li>
+          <li>Частые аллергические реакции</li>
+          <li>Затяжные простуды, отёки</li>
+        </ul>
+
+        <div class="block-label">🔎 Чем отличается от похожих состояний</div>
+        <p>Здесь на первый план выходят проявления за пределами кишечника: кожа, суставы, иммунные реакции, а не само вздутие. Часто это состояние идёт следом за СИБР, грибковым дисбалансом или длительным стрессом, которые уже повредили слизистую.</p>
+
+        <div class="block-label">🧪 Что можно проверить</div>
+        <div class="lab-box">
+          <div class="lab-head">Доступно в лаборатории «Диагностика»</div>
+          <ul>
+            <li>СРБ и общий анализ крови с лейкоцитарной формулой — неспецифичные, но реальные маркеры воспаления</li>
+            <li>Кальпротектин фекальный — чтобы отличить воспалительное заболевание кишечника от функциональной картины</li>
+            <li>Альфа-1-антитрипсин в кале — используется как маркер потери белка через стенку кишечника при подозрении врача на повышенную проницаемость</li>
+          </ul>
+        </div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Repair</div><div class="badge">главный</div></div>
+            <div class="rstep main"><div class="circle">1</div><div class="name">Rebalance</div><div class="badge">с начала</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Remove</div></div>
+            <div class="rstep"><div class="circle">3</div><div class="name">Reinoculate</div></div>
+          </div>
+          <p class="rpath-caption">Repair здесь главный и самый долгий этап, обычно от трёх до шести месяцев. Без него непереносимости будут возвращаться при любой диете.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Repair, главный этап.</b> Восстановление слизистой кишечника обычно занимает от трёх до шести месяцев. Без этого этапа непереносимости будут возвращаться при любой диете.</p>
+          <p><b>Rebalance, с самого начала.</b> По данным исследований, высокий уровень кортизола на фоне стресса ослабляет плотные контакты между клетками кишечника. Поэтому сон и снижение стресса не дополнение, а часть восстановления с первого дня, а не шаг, который добавляют позже.</p>
+          <p><b>Remove.</b> Снижаем общую нагрузку на систему: продукты и факторы, которые поддерживают воспаление.</p>
+          <p><b>Reinoculate.</b> Заселение полезной флорой проводится мягко, без резких доз, чтобы не создавать дополнительную нагрузку на чувствительную слизистую.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 7 EXTRA -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div id="s7" class="top-anchor"></div>
+    <div class="scenario extra">
+      <span class="tag">🧠 Дополнительный фактор</span>
+      <h3>Стресс как пусковой механизм</h3>
+      <p class="sub">Не отдельный диагноз, а фон, который может запускать или поддерживать любой из шести сценариев выше.</p>
+
+      <div class="scenario-body">
+        <div class="block-label">😣 Как это ощущается</div>
+        <ul class="symptom-list">
+          <li>Спазмы, ощущение зажатого, твёрдого живота</li>
+          <li>Реакция кишечника на стресс: понос, тошнота, дискомфорт</li>
+          <li>Ком в горле</li>
+          <li>Симптомы начались после конкретного события: переезда, выгорания, потери</li>
+          <li>Анализы в норме, а жалобы остаются</li>
+          <li>Улучшение в отпуске, ухудшение в рабочие периоды</li>
+          <li>Нарушения сна</li>
+          <li>Отсутствие аппетита утром и переедание вечером</li>
+        </ul>
+
+        <div class="block-label">🔗 Связь с кишечником</div>
+        <p>Это не «на нервной почве» в смысле «всё в голове». Связь мозга и кишечника физиологическая и хорошо изученная: блуждающий нерв и гормоны стресса напрямую влияют на моторику, чувствительность и проницаемость кишечника. Поэтому хронический стресс может как запускать функциональную диспепсию и синдром раздражённого кишечника, так и поддерживать уже существующие СИБР или проницаемость кишечника.</p>
+
+        <div class="caution">⚠️ <b>Осторожно с самодиагностикой.</b> Понятия «надпочечниковая усталость» и диагностика по разовому анализу кортизола не являются признанным медицинским диагнозом. Настоящая надпочечниковая недостаточность встречается редко и диагностируется эндокринологом по специальным показаниям, а не по желанию проверить «уровень стресса».</div>
+
+        <div class="block-label">🧩 Как выглядит 5R</div>
+        <div class="rpath-wrap">
+          <div class="rpath">
+            <div class="rstep main"><div class="circle">1</div><div class="name">Rebalance</div><div class="badge">главный</div></div>
+            <div class="rstep"><div class="circle">2</div><div class="name">Remove</div></div>
+          </div>
+          <p class="rpath-caption">Здесь порядок меняется полностью: начинают с Rebalance, а не с Remove.</p>
+        </div>
+        <div class="steplist">
+          <p><b>Rebalance, главный этап.</b> Сон не меньше восьми часов, ужин за три-четыре часа до сна, умеренное движение днём, снижение цифровой нагрузки вечером. Это первый шаг, а не дополнение к лечению.</p>
+          <p><b>Remove.</b> Скачки сахара и кофеин вечером, которые дополнительно нагружают нервную систему и мешают сну.</p>
+        </div>
+        <p style="margin-top:14px;">Работа непосредственно с ЖКТ имеет смысл начинать после того, как сон и уровень стресса хотя бы немного стабилизировались. Иначе даже верно подобранная схема будет давать слабый результат.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--teal-100);">
+  <div class="wrap">
+    <h2 class="section-title" style="font-size:21px;">🔗 Если узнали себя в нескольких сценариях сразу</h2>
+    <p>Это частая ситуация, а не повод тревожиться. Желудок, желчь, поджелудочная, микрофлора и нервная система работают как одна цепь, и сбой в одном звене обычно тянет за собой соседние. Поэтому набор анализов и порядок этапов 5R лучше собирать вместе с врачом, который видит всю картину, а не подбирать самостоятельно по одному сценарию из шести.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <img class="logo" src="data:image/png;base64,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" alt="Лаборатория «Диагностика»">
+      <div class="icon-links">
+        <a class="icon-btn" href="https://diaglab.by" target="_blank" rel="noopener" aria-label="Сайт diaglab.by" title="diaglab.by">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <path d="M12 3c2.6 2.5 4.1 6 4.1 9s-1.5 6.5-4.1 9c-2.6-2.5-4.1-6-4.1-9s1.5-6.5 4.1-9z"></path>
+          </svg>
+        </a>
+        <a class="icon-btn" href="https://instagram.com/diaglab.by" target="_blank" rel="noopener" aria-label="Instagram diaglab.by" title="instagram.com/diaglab.by">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5.5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <h4>Это не замена приёму у врача</h4>
+    <p>Материал собран в ознакомительных целях и описывает общие закономерности. У каждого человека сочетание причин и тяжесть состояния разные, поэтому интерпретировать симптомы и результаты анализов должен врач: терапевт или гастроэнтеролог. Самостоятельный подбор лекарственных препаратов, в том числе ферментов, желчегонных и противогрибковых средств, может быть небезопасен без осмотра и анализов.</p>
+    <p>Если на фоне симптомов появились признаки из раздела «когда нужно сразу к врачу», не откладывайте визит ради того, чтобы сначала попробовать что-то из этого гайда.</p>
+    <p class="copy">Лаборатория «Диагностика» · diaglab.by</p>
+  </div>
+</footer>
+
+</body>
+</html>
